@@ -1027,3 +1027,29 @@ button:focus-visible {
 .project-thumb img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:11px; }
 .project-thumb span { display:block; padding:10px 3px 3px; font-size:14px; font-weight:700; line-height:1.35; }
 @media(max-width:600px) { .work-showcase { gap:14px; } .featured-project { aspect-ratio:1.28/1; min-height:250px; border-radius:21px; } .project-rail { gap:10px; margin-right:calc(var(--page-padding) * -1); padding-right:var(--page-padding); } .project-thumb { flex-basis:clamp(132px,29vw,180px); padding:6px; border-radius:15px; } .project-thumb img { border-radius:10px; } .project-thumb span { padding:8px 2px 2px; font-size:12px; } }
+
+}
+
+/* 19. MOBILE-FIRST SHOWCASE FIX + ROUNDED-SQUARE THUMBNAILS */
+.work-section { overflow:hidden; }
+.work-showcase { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; width:100%; }
+.featured-project { width:100%; aspect-ratio:16/9; min-height:0; border-radius:24px; overflow:hidden; }
+.project-rail { display:flex; width:100%; gap:14px; overflow-x:auto; overflow-y:hidden; padding:2px 2px 14px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+.project-thumb { flex:0 0 156px; width:156px; padding:7px; border-radius:20px; }
+.project-thumb img { width:100%; aspect-ratio:1/1; border-radius:15px; object-fit:cover; }
+.project-thumb span { padding:9px 3px 3px; font-size:13px; }
+@media (max-width:600px) {
+  .work-section { padding-left:var(--page-padding); padding-right:var(--page-padding); }
+  .work-showcase { gap:15px; }
+  .featured-project { aspect-ratio:1.48/1; min-height:0; border-radius:22px; }
+  .featured-project-caption { left:18px; right:16px; bottom:17px; }
+  .featured-project-caption h3 { font-size:24px; }
+  .featured-project-caption p { font-size:13px; }
+  .project-rail { gap:10px; width:calc(100% + var(--page-padding)); margin-right:calc(var(--page-padding) * -1); padding:2px var(--page-padding) 12px 2px; }
+  .project-thumb { flex:0 0 132px; width:132px; padding:6px; border-radius:18px; }
+  .project-thumb img { aspect-ratio:1/1; border-radius:13px; }
+  .project-thumb span { padding:8px 3px 3px; font-size:12px; }
+}
+@media (min-width:601px) {
+  .project-thumb { flex-basis:clamp(150px,17vw,205px); width:clamp(150px,17vw,205px); }
+}
