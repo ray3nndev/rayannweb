@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#ffffff">
 
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="images/portrait.jpg" type="image/svg+xml">
+  <link rel="icon" href="images/portrait.svg" type="image/svg+xml">
 </head>
 
 <body>
@@ -69,7 +69,7 @@
 
       <div class="hero-image">
         <img
-          src="images/portrait.jpg"
+          src="images/portrait.svg"
           alt="Portrait of Rayan"
           class="portrait-image"
           onerror="this.style.display='none';this.parentElement.classList.add('portrait-placeholder');this.parentElement.textContent='Add your portrait';">
@@ -96,81 +96,33 @@
         </p>
       </div>
 
-      <div class="projects-grid" aria-label="Selected work gallery" tabindex="0">
-
-        <!-- PROJECT 1 -->
-        <article class="project-card">
-          <div class="project-media">
-            <img
-              src="images/poster-1.jpg"
-              alt="Poster design by Rayan"
-              class="project-image"
-              loading="lazy"
-              onerror="this.style.display='none';this.parentElement.classList.add('project-placeholder');this.parentElement.textContent='Add your poster artwork';">
-          </div>
-
-          <div class="project-info">
-            <h3 class="project-title">Poster Design</h3>
-            <span class="project-category">Graphic design</span>
+      <div class="work-showcase">
+        <article class="featured-project" aria-live="polite">
+          <img id="featuredProjectImage" src="images/poster-1.svg" alt="Poster design by Rayan">
+          <div class="featured-project-caption">
+            <h3 id="featuredProjectTitle">Poster Design</h3>
+            <p id="featuredProjectCategory">Graphic design</p>
           </div>
         </article>
-
-
-        <!-- PROJECT 2 -->
-        <article class="project-card">
-          <div class="project-media">
-            <img
-              src="images/thumbnail-1.jpg"
-              alt="YouTube thumbnail by Rayan"
-              class="project-image"
-              loading="lazy"
-              onerror="this.style.display='none';this.parentElement.classList.add('project-placeholder');this.parentElement.textContent='Add your thumbnail artwork';">
-          </div>
-
-          <div class="project-info">
-            <h3 class="project-title">YouTube Thumbnails</h3>
-            <span class="project-category">Digital design</span>
-          </div>
-        </article>
-
-
-        <!-- PROJECT 3 -->
-        <article class="project-card">
-          <div class="project-media">
-            <img
-              src="images/social-1.jpg"
-              alt="Social media graphic by Rayan"
-              class="project-image"
-              loading="lazy"
-              onerror="this.style.display='none';this.parentElement.classList.add('project-placeholder');this.parentElement.textContent='Add your social graphic';">
-          </div>
-
-          <div class="project-info">
-            <h3 class="project-title">Social Media Graphics</h3>
-            <span class="project-category">Social design</span>
-          </div>
-        </article>
-
-
-        <!-- PROJECT 4 -->
-        <article class="project-card">
-          <div class="project-media">
-            <img
-              src="images/manipulation-1.jpg"
-              alt="Photo manipulation by Rayan"
-              class="project-image"
-              loading="lazy"
-              onerror="this.style.display='none';this.parentElement.classList.add('project-placeholder');this.parentElement.textContent='Add your photo manipulation';">
-          </div>
-
-          <div class="project-info">
-            <h3 class="project-title">Photo Manipulation</h3>
-            <span class="project-category">Photo editing</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
+        <div class="project-rail" id="projectRail" aria-label="Browse projects" tabindex="0">
+          <button class="project-thumb is-active" type="button" data-image="images/poster-1.svg" data-title="Poster Design" data-category="Graphic design" aria-pressed="true">
+            <img src="images/poster-1.svg" alt="">
+            <span>Poster Design</span>
+          </button>
+          <button class="project-thumb" type="button" data-image="images/thumbnail-1.svg" data-title="YouTube Thumbnails" data-category="Digital design" aria-pressed="false">
+            <img src="images/thumbnail-1.svg" alt="">
+            <span>YouTube Thumbnails</span>
+          </button>
+          <button class="project-thumb" type="button" data-image="images/social-1.svg" data-title="Social Media Graphics" data-category="Social design" aria-pressed="false">
+            <img src="images/social-1.svg" alt="">
+            <span>Social Media Graphics</span>
+          </button>
+          <button class="project-thumb" type="button" data-image="images/manipulation-1.svg" data-title="Photo Manipulation" data-category="Photo editing" aria-pressed="false">
+            <img src="images/manipulation-1.svg" alt="">
+            <span>Photo Manipulation</span>
+          </button>
+        </div>
+      </div>    </section>
 
 
     <div class="section-divider"></div>
@@ -228,87 +180,87 @@
 
         <!-- GRAPHIC DESIGN & ILLUSTRATION -->
         <article class="tool-card">
-          <img src="images/apps/photoshop.jpeg" alt="Photoshop logo" loading="lazy">
+          <img src="images/apps/photoshop.svg" alt="Photoshop logo" loading="lazy">
           <h3>Photoshop</h3>
           <p>Graphic design</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/canva.jpeg" alt="Canva logo" loading="lazy">
+          <img src="images/apps/canva.svg" alt="Canva logo" loading="lazy">
           <h3>Canva</h3>
           <p>Graphic design</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/ibis-paint.jpeg" alt="ibis Paint X logo" loading="lazy">
+          <img src="images/apps/ibis-paint.svg" alt="ibis Paint X logo" loading="lazy">
           <h3>ibis Paint X</h3>
           <p>Illustration</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/picsart.jpeg" alt="Picsart logo" loading="lazy">
+          <img src="images/apps/picsart.svg" alt="Picsart logo" loading="lazy">
           <h3>Picsart</h3>
           <p>Photo editing</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/illustrator.jpeg" alt="Illustrator logo" loading="lazy">
+          <img src="images/apps/illustrator.svg" alt="Illustrator logo" loading="lazy">
           <h3>Illustrator</h3>
           <p>Vector design</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/lightroom.jpeg" alt="Lightroom logo" loading="lazy">
+          <img src="images/apps/lightroom.svg" alt="Lightroom logo" loading="lazy">
           <h3>Lightroom</h3>
           <p>Photo editing</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/snapseed.jpeg" alt="Snapseed logo" loading="lazy">
+          <img src="images/apps/snapseed.svg" alt="Snapseed logo" loading="lazy">
           <h3>Snapseed</h3>
           <p>Photo editing</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/affinity-photo.jpeg" alt="Affinity Photo logo" loading="lazy">
+          <img src="images/apps/affinity-photo.svg" alt="Affinity Photo logo" loading="lazy">
           <h3>Affinity Photo</h3>
           <p>Photo editing</p>
         </article>
 
         <!-- VIDEO & MOTION -->
         <article class="tool-card">
-          <img src="images/apps/capcut.jpeg" alt="CapCut logo" loading="lazy">
+          <img src="images/apps/capcut.svg" alt="CapCut logo" loading="lazy">
           <h3>CapCut</h3>
           <p>Video editing</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/alight-motion.jpeg" alt="Alight Motion logo" loading="lazy">
+          <img src="images/apps/alight-motion.svg" alt="Alight Motion logo" loading="lazy">
           <h3>Alight Motion</h3>
           <p>Motion graphics</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/premiere-pro.jpeg" alt="Premiere Pro logo" loading="lazy">
+          <img src="images/apps/premiere-pro.svg" alt="Premiere Pro logo" loading="lazy">
           <h3>Premiere Pro</h3>
           <p>Video editing</p>
         </article>
 
         <!-- 3D -->
         <article class="tool-card">
-          <img src="images/apps/blender.jpeg" alt="Blender logo" loading="lazy">
+          <img src="images/apps/blender.svg" alt="Blender logo" loading="lazy">
           <h3>Blender</h3>
           <p>3D creation</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/nomad-sculpt.jpeg" alt="Nomad Sculpt logo" loading="lazy">
+          <img src="images/apps/nomad-sculpt.svg" alt="Nomad Sculpt logo" loading="lazy">
           <h3>Nomad Sculpt</h3>
           <p>3D sculpting</p>
         </article>
 
         <article class="tool-card">
-          <img src="images/apps/prisma3d.jpeg" alt="Prisma3D logo" loading="lazy">
+          <img src="images/apps/prisma3d.svg" alt="Prisma3D logo" loading="lazy">
           <h3>Prisma3D</h3>
           <p>3D modeling</p>
         </article>
@@ -408,6 +360,29 @@
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Open navigation');
         menuToggle.textContent = '☰';
+      });
+    });
+
+
+    const featuredImage = document.getElementById('featuredProjectImage');
+    const featuredTitle = document.getElementById('featuredProjectTitle');
+    const featuredCategory = document.getElementById('featuredProjectCategory');
+    document.querySelectorAll('.project-thumb').forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        document.querySelectorAll('.project-thumb').forEach((item) => {
+          item.classList.remove('is-active');
+          item.setAttribute('aria-pressed', 'false');
+        });
+        thumb.classList.add('is-active');
+        thumb.setAttribute('aria-pressed', 'true');
+        featuredImage.classList.add('is-changing');
+        window.setTimeout(() => {
+          featuredImage.src = thumb.dataset.image;
+          featuredImage.alt = thumb.dataset.title + ' by Rayan';
+          featuredTitle.textContent = thumb.dataset.title;
+          featuredCategory.textContent = thumb.dataset.category;
+          featuredImage.classList.remove('is-changing');
+        }, 140);
       });
     });
 
