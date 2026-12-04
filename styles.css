@@ -1032,3 +1032,31 @@ button:focus-visible {
 @media (min-width:601px) {
   .project-thumb { flex-basis:clamp(165px,18vw,225px); }
 }
+
+
+/* 20. FORCE THE FEATURED GALLERY LAYOUT — CACHE-BUSTED RELEASE */
+.work-section .work-showcase { display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:20px !important; width:100% !important; }
+.work-section .featured-project { position:relative !important; display:block !important; width:100% !important; aspect-ratio:16 / 9 !important; height:auto !important; min-height:0 !important; overflow:hidden !important; border-radius:28px !important; }
+.work-section .featured-project > img { position:absolute !important; inset:0 !important; display:block !important; width:100% !important; height:100% !important; max-width:none !important; object-fit:cover !important; border-radius:inherit !important; }
+.work-section .featured-project-caption { position:absolute !important; z-index:2 !important; left:clamp(20px,4vw,42px) !important; right:22px !important; bottom:clamp(20px,4vw,36px) !important; color:#fff !important; }
+.work-section .featured-project-caption h3 { margin:0 0 6px !important; color:#fff !important; font-size:clamp(24px,3vw,38px) !important; }
+.work-section .featured-project-caption p { margin:0 !important; color:rgba(255,255,255,.84) !important; }
+.work-section .project-rail { display:flex !important; flex-flow:row nowrap !important; align-items:stretch !important; justify-content:flex-start !important; gap:14px !important; width:100% !important; max-width:100% !important; overflow-x:auto !important; overflow-y:hidden !important; padding:3px 3px 14px !important; box-sizing:border-box !important; scroll-snap-type:x mandatory !important; -webkit-overflow-scrolling:touch !important; }
+.work-section .project-thumb { display:flex !important; flex:0 0 clamp(155px,19vw,215px) !important; flex-direction:column !important; width:auto !important; min-width:0 !important; max-width:none !important; height:auto !important; padding:8px !important; overflow:hidden !important; border:1px solid #e5e5eb !important; border-radius:22px !important; background:#fff !important; color:#171717 !important; text-align:left !important; scroll-snap-align:start !important; }
+.work-section .project-thumb img { display:block !important; width:100% !important; height:auto !important; aspect-ratio:1 / 1 !important; object-fit:cover !important; border-radius:15px !important; }
+.work-section .project-thumb span { display:block !important; padding:10px 4px 4px !important; font-size:14px !important; line-height:1.35 !important; }
+@media (max-width:600px) {
+ .work-section .work-showcase { gap:15px !important; }
+ .work-section .featured-project { aspect-ratio:1.28 / 1 !important; border-radius:24px !important; }
+ .work-section .featured-project-caption { left:18px !important; right:16px !important; bottom:17px !important; }
+ .work-section .featured-project-caption h3 { font-size:24px !important; }
+ .work-section .featured-project-caption p { font-size:13px !important; }
+ .work-section .project-rail { flex-wrap:nowrap !important; gap:10px !important; width:calc(100% + var(--page-padding)) !important; max-width:none !important; margin-right:calc(var(--page-padding) * -1) !important; padding:2px var(--page-padding) 13px 2px !important; }
+ .work-section .project-thumb { flex:0 0 132px !important; width:132px !important; padding:6px !important; border-radius:19px !important; }
+ .work-section .project-thumb img { aspect-ratio:1 / 1 !important; border-radius:14px !important; }
+ .work-section .project-thumb span { padding:8px 3px 3px !important; font-size:12px !important; }
+}
+@media (min-width:601px) {
+ .work-section .featured-project { aspect-ratio:16 / 8.5 !important; border-radius:30px !important; }
+ .work-section .project-thumb { flex-basis:clamp(170px,18vw,225px) !important; }
+}
