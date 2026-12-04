@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rayan — Graphic Designer</title>
+  <meta name="description" content="Rayan's graphic design portfolio featuring thumbnails, posters, social media graphics and photo manipulation.">
+
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/portrait.jpg" type="image/jpeg">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">rayan<span>.</span></a>
+
+      <button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+        <span class="eyebrow">Graphic designer</span>
+
+        <h1>
+          Making ideas
+          <span class="highlight">impossible</span> to ignore.
+        </h1>
+
+        <p class="hero-description">
+          I create visual designs, thumbnails, posters and digital
+          graphics with a focus on making every idea stand out.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn">
+            Explore my work <span aria-hidden="true">↗</span>
+          </a>
+
+          <a href="#about" class="text-link">
+            A little about me
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="images/portrait.jpg"
+          alt="Portrait of Rayan"
+          class="portrait-image"
+          onerror="this.style.display='none';this.parentElement.classList.add('portrait-placeholder');this.parentElement.textContent='Add your portrait';">
+      </div>
+
+    </section>
+
+
+    <div class="section-divider"></div>
+
+
+    <!-- SELECTED WORK -->
+    <section class="work-section" id="work">
+
+      <div class="work-heading">
+        <span class="section-label">Selected work</span>
+
+        <h2>
+          A few things <span>I've made.</span>
+        </h2>
+
+        <p class="section-description">
+          A collection of my graphic design experiments and creative work.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card">
+          <div class="project-media">
+            <img
+              src="images/poster-1.jpg"
+              alt="Poster design by Rayan"
+              class="project-image"
+              loading="lazy"
+              onerror="this.style.display='none';this.parentElement.classList.add('project-placeholder');this.parentElement.textContent='Add your poster artwork';">
+          </div>
+
+          <div class="project-info">
+            <h3 class="project-title">Poster Design</h3>
+            <span class="project-category">Graphic design</span>
+          </div>
+        </article>
+
+
+        <!-- PROJECT 2 -->
+        <article class="project-card">
+          <div class="project-media">
+            <img
+              src="images/thumbnail-1.jpg"
+              alt="YouTube thumbnail by Rayan"
+              class="project-image"
+              loading="lazy"
+              onerror="this.style.display='none';this.parentElement.classList.add('project-placeholder');this.parentElement.textContent='Add your thumbnail artwork';">
+          </div>
+
+          <div class="project-info">
+            <h3 class="project-title">YouTube Thumbnails</h3>
+            <span class="project-category">Digital design</span>
+          </div>
+        </article>
+
+
+        <!-- PROJECT 3 -->
+        <article class="project-card">
+          <div class="project-media">
+            <img
+              src="images/social-1.jpg"
+              alt="Social media graphic by Rayan"
+              class="project-image"
+              loading="lazy"
+              onerror="this.style.display='none';this.parentElement.classList.add('project-placeholder');this.parentElement.textContent='Add your social graphic';">
+          </div>
+
+          <div class="project-info">
+            <h3 class="project-title">Social Media Graphics</h3>
+            <span class="project-category">Social design</span>
+          </div>
+        </article>
+
+
+        <!-- PROJECT 4 -->
+        <article class="project-card">
+          <div class="project-media">
+            <img
+              src="images/manipulation-1.jpg"
+              alt="Photo manipulation by Rayan"
+              class="project-image"
+              loading="lazy"
+              onerror="this.style.display='none';this.parentElement.classList.add('project-placeholder');this.parentElement.textContent='Add your photo manipulation';">
+          </div>
+
+          <div class="project-info">
+            <h3 class="project-title">Photo Manipulation</h3>
+            <span class="project-category">Photo editing</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <div class="section-divider"></div>
+
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+      <div class="about-content">
+        <span class="section-label">About me</span>
+
+        <h2>
+          Hey, I'm <span>Rayan.</span>
+        </h2>
+
+        <p>
+          I'm Mojahidol Islam, a graphic designer exploring visual
+          storytelling through thumbnails, posters, social media
+          graphics and photo manipulation.
+        </p>
+
+        <p>
+          Alongside design, I'm interested in programming and technology,
+          including HTML, CSS, JavaScript and UI/UX. I enjoy learning
+          new tools and finding better ways to turn ideas into visuals.
+        </p>
+
+        <strong class="about-tagline">
+          Always learning. Always creating.
+        </strong>
+      </div>
+
+    </section>
+
+
+    <div class="section-divider"></div>
+
+
+    <!-- CREATIVE TOOLKIT -->
+    <section class="toolkit-section" id="toolkit">
+
+      <div class="toolkit-heading">
+        <span class="section-label">My toolkit</span>
+
+        <h2>
+          Tools I use to turn ideas into reality.
+        </h2>
+
+        <p class="section-description">
+          A flexible mix of apps for design, editing, motion and 3D creation.
+        </p>
+      </div>
+
+      <div class="toolkit-grid">
+
+        <!-- GRAPHIC DESIGN & ILLUSTRATION -->
+        <article class="tool-card">
+          <img src="images/apps/photoshop.jpeg" alt="Photoshop logo" loading="lazy">
+          <h3>Photoshop</h3>
+          <p>Graphic design</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/canva.jpeg" alt="Canva logo" loading="lazy">
+          <h3>Canva</h3>
+          <p>Graphic design</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/ibis-paint.jpeg" alt="ibis Paint X logo" loading="lazy">
+          <h3>ibis Paint X</h3>
+          <p>Illustration</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/picsart.jpeg" alt="Picsart logo" loading="lazy">
+          <h3>Picsart</h3>
+          <p>Photo editing</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/illustrator.jpeg" alt="Illustrator logo" loading="lazy">
+          <h3>Illustrator</h3>
+          <p>Vector design</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/lightroom.jpeg" alt="Lightroom logo" loading="lazy">
+          <h3>Lightroom</h3>
+          <p>Photo editing</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/snapseed.jpeg" alt="Snapseed logo" loading="lazy">
+          <h3>Snapseed</h3>
+          <p>Photo editing</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/affinity-photo.jpeg" alt="Affinity Photo logo" loading="lazy">
+          <h3>Affinity Photo</h3>
+          <p>Photo editing</p>
+        </article>
+
+        <!-- VIDEO & MOTION -->
+        <article class="tool-card">
+          <img src="images/apps/capcut.jpeg" alt="CapCut logo" loading="lazy">
+          <h3>CapCut</h3>
+          <p>Video editing</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/alight-motion.jpeg" alt="Alight Motion logo" loading="lazy">
+          <h3>Alight Motion</h3>
+          <p>Motion graphics</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/premiere-pro.jpeg" alt="Premiere Pro logo" loading="lazy">
+          <h3>Premiere Pro</h3>
+          <p>Video editing</p>
+        </article>
+
+        <!-- 3D -->
+        <article class="tool-card">
+          <img src="images/apps/blender.jpeg" alt="Blender logo" loading="lazy">
+          <h3>Blender</h3>
+          <p>3D creation</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/nomad-sculpt.jpeg" alt="Nomad Sculpt logo" loading="lazy">
+          <h3>Nomad Sculpt</h3>
+          <p>3D sculpting</p>
+        </article>
+
+        <article class="tool-card">
+          <img src="images/apps/prisma3d.jpeg" alt="Prisma3D logo" loading="lazy">
+          <h3>Prisma3D</h3>
+          <p>3D modeling</p>
+        </article>
+
+      </div>
+    </section>
+
+
+    <div class="section-divider"></div>
+
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+
+      <div class="contact-content">
+        <span class="section-label">Have an idea?</span>
+
+        <h2>
+          Let's make something <span>great.</span>
+        </h2>
+
+        <p>
+          Have a project or just want to say hello?
+          Choose a platform and let's talk.
+        </p>
+
+        <div class="hero-actions">
+
+          <!-- Replace with your actual email -->
+          <a
+            href="mailto:itzmojahide@gmail.com"
+            class="btn">
+            Email me <span aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Replace YOUR_DISCORD_USERNAME -->
+          <a
+            href="https://discord.com/users/YOUR_DISCORD_USER_ID"
+            class="text-link"
+            target="_blank"
+            rel="noopener noreferrer">
+            Discord ↗
+          </a>
+
+          <!-- Replace with your WhatsApp number including country code -->
+          <a
+            href="https://wa.me/8801965496335"
+            class="text-link"
+            target="_blank"
+            rel="noopener noreferrer">
+            WhatsApp ↗
+          </a>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#home" class="logo">rayan<span>.</span></a>
+
+    <p>Designed with intention. Built with creativity.</p>
+
+    <div class="social-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <p>© <span id="year"></span> Rayan. All rights reserved.</p>
+  </footer>
+
+
+  <!-- MOBILE NAVIGATION -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation' : 'Open navigation'
+      );
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
