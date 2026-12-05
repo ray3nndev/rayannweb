@@ -1195,34 +1195,23 @@ button:focus-visible {
 }
 
 
-/* SPOTIFY LISTENING CARD */
-.discord-spotify{position:relative;cursor:pointer}
-.spotify-card-hitarea{position:absolute;inset:0;z-index:2;border-radius:inherit}
-.spotify-card-hitarea:focus-visible{outline:3px solid #5d63e8;outline-offset:4px}
+/* FAVOURITE SONG CARD */
 .discord-spotify{margin:0 24px 20px;padding:30px;border:1px solid #dedee2;border-radius:25px;background:#ededee;color:#29292d}
-.discord-spotify[hidden]{display:none!important}
 .spotify-heading{display:flex;align-items:center;gap:12px;margin:0 0 26px;color:#29292d;font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.035em}
 .spotify-mark{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#55565b;color:#ededee;font-size:23px;line-height:1}
-.spotify-live-dot{width:8px;height:8px;margin-left:auto;border-radius:50%;background:#1db954;box-shadow:0 0 0 4px rgba(29,185,84,.12)}
-.spotify-track{display:flex;align-items:center;gap:28px;min-width:0}
-.spotify-track>img{width:clamp(112px,18vw,186px);height:clamp(112px,18vw,186px);flex:0 0 clamp(112px,18vw,186px);border-radius:12px;object-fit:cover;background:#ddd}
+.spotify-track{display:flex;align-items:center;gap:22px;min-width:0;margin-bottom:22px}
+.spotify-track>img{width:clamp(92px,14vw,150px);height:clamp(92px,14vw,150px);flex:0 0 clamp(92px,14vw,150px);border-radius:12px;object-fit:cover;background:#ddd}
 .spotify-track-info{display:flex;flex-direction:column;min-width:0;gap:5px}
-.spotify-track-info strong{overflow:hidden;color:#29292d;font-size:clamp(30px,4.2vw,48px);font-weight:500;line-height:1.12;letter-spacing:-.035em;text-overflow:ellipsis;white-space:nowrap}
-.spotify-track-info span{overflow:hidden;color:#38383d;font-size:clamp(21px,3vw,32px);line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
-.spotify-track-info span:last-child{display:none}
-.spotify-progress{height:10px;margin-top:28px;overflow:hidden;border-radius:20px;background:#dedee1}
-.spotify-progress-fill{width:0;height:100%;border-radius:inherit;background:#5d63e8;transition:width .8s linear}
-.spotify-times{display:flex;justify-content:space-between;margin-top:10px;color:#65656c;font-size:clamp(19px,2.6vw,29px);font-variant-numeric:tabular-nums}
-.spotify-open{display:none}
+.spotify-track-info strong{overflow:hidden;color:#29292d;font-size:clamp(28px,4vw,44px);font-weight:500;line-height:1.12;letter-spacing:-.035em;text-overflow:ellipsis;white-space:nowrap}
+.spotify-track-info span{overflow:hidden;color:#38383d;font-size:clamp(19px,2.7vw,29px);line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
+.spotify-player{display:block;width:100%;height:152px;border:0;border-radius:12px;background:transparent}
 @media(max-width:600px){
  .discord-spotify{margin:0 17px 16px;padding:19px 17px;border-radius:19px}
  .spotify-heading{gap:9px;margin-bottom:18px;font-size:20px}
  .spotify-mark{width:27px;height:27px;flex-basis:27px;font-size:20px}
- .spotify-track{gap:15px}
- .spotify-track>img{width:92px;height:92px;flex-basis:92px;border-radius:9px}
- .spotify-track-info strong{font-size:27px}
- .spotify-track-info span{font-size:19px}
- .spotify-progress{height:7px;margin-top:21px}
- .spotify-times{margin-top:7px;font-size:17px}
+ .spotify-track{gap:15px;margin-bottom:16px}
+ .spotify-track>img{width:88px;height:88px;flex-basis:88px;border-radius:9px}
+ .spotify-track-info strong{font-size:26px}
+ .spotify-track-info span{font-size:18px}
+ .spotify-player{height:152px}
 }
-.spotify-progress[hidden],.spotify-times[hidden],.spotify-live-dot[hidden]{display:none!important}
