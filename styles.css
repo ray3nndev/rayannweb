@@ -1212,3 +1212,5 @@ button:focus-visible {
 .spotify-open { display:inline-block; margin-top:12px; color:#168a42; font-size:12px; font-weight:700; text-decoration:none; }
 .spotify-open:hover { text-decoration:underline; }
 @media(max-width:600px) { .discord-spotify { margin:0 17px 16px; padding:13px; border-radius:16px; }.spotify-track > img { width:60px; height:60px; flex-basis:60px; } }
+
+.spotify-progress[hidden],.spotify-times[hidden],.spotify-live-dot[hidden]{display:none!important}
