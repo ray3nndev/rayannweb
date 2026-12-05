@@ -9,7 +9,7 @@
 
   <meta name="theme-color" content="#ffffff">
 
-  <link rel="stylesheet" href="styles.css?v=discord-live-20261205">
+  <link rel="stylesheet" href="styles.css?v=spotify-status-20261205">
   <link rel="icon" href="images/portrait.svg" type="image/svg+xml">
 </head>
 
@@ -168,6 +168,16 @@
           </div>
           <a class="discord-open" href="https://discord.com/users/1296013239737384995" target="_blank" rel="noopener noreferrer">View profile ↗</a>
         </div>
+        <section class="discord-spotify" id="discordSpotify" hidden aria-label="Currently listening on Spotify">
+          <div class="spotify-heading"><span class="spotify-mark">♪</span><span>LISTENING TO SPOTIFY</span><span class="spotify-live-dot"></span></div>
+          <div class="spotify-track">
+            <img id="spotifyCover" src="images/favicon.svg" alt="Album cover">
+            <div class="spotify-track-info"><strong id="spotifySong">No song playing</strong><span id="spotifyArtist">Spotify status will appear here</span><span id="spotifyAlbum"></span></div>
+          </div>
+          <div class="spotify-progress"><div class="spotify-progress-fill" id="spotifyProgressFill"></div></div>
+          <div class="spotify-times"><span id="spotifyElapsed">0:00</span><span id="spotifyDuration">0:00</span></div>
+          <a class="spotify-open" id="spotifyOpen" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Open on Spotify ↗</a>
+        </section>
         <div class="discord-profile-footer"><span id="discordStatusText">Loading status</span><span class="discord-live-label"><i></i> LIVE PRESENCE</span></div>
       </aside>
 
@@ -438,6 +448,31 @@
     const label = el("discordStatusText"), dot = el("discordStatusDot");
     if (!avatar || !display || !handle || !activity || !label || !dot) return;
     const labels = {online:"Online", idle:"Idle", dnd:"Do not disturb", offline:"Offline"};
+    const spotifyCard = el("discordSpotify");
+    let spotifyTrack = null;
+    const formatTime = (ms) => { const seconds = Math.max(0, Math.floor(ms / 1000)); return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0"); };
+    function renderSpotifyProgress() {
+      if (!spotifyTrack || !spotifyTrack.timestamps || !spotifyTrack.timestamps.start || !spotifyTrack.timestamps.end) return;
+      const now = Date.now();
+      const total = spotifyTrack.timestamps.end - spotifyTrack.timestamps.start;
+      const elapsed = Math.max(0, Math.min(total, now - spotifyTrack.timestamps.start));
+      const fill = el("spotifyProgressFill");
+      if (fill) fill.style.width = (total > 0 ? elapsed / total * 100 : 0) + "%";
+      if (el("spotifyElapsed")) el("spotifyElapsed").textContent = formatTime(elapsed);
+      if (el("spotifyDuration")) el("spotifyDuration").textContent = formatTime(total);
+    }
+    function renderSpotify(data) {
+      const track = data.listening_to_spotify && data.spotify ? data.spotify : null;
+      if (!track) { spotifyTrack = null; if (spotifyCard) spotifyCard.hidden = true; return; }
+      spotifyTrack = track;
+      if (spotifyCard) spotifyCard.hidden = false;
+      el("spotifySong").textContent = track.song || "Unknown track";
+      el("spotifyArtist").textContent = track.artist || "Unknown artist";
+      el("spotifyAlbum").textContent = track.album || "";
+      if (track.album_art_url) el("spotifyCover").src = track.album_art_url;
+      el("spotifyOpen").href = track.track_id ? "https://open.spotify.com/track/" + encodeURIComponent(track.track_id) : "https://open.spotify.com/";
+      renderSpotifyProgress();
+    }
     async function refreshPresence() {
       try {
         const response = await fetch(endpoint, {cache:"no-store"});
@@ -454,12 +489,13 @@
         const status = data.discord_status || "offline";
         dot.className = "discord-live-status status-" + status;
         label.textContent = labels[status] || "Offline";
+        renderSpotify(data);
         const acts = data.activities || [];
         const custom = acts.find(item => item.type === 4 && item.state);
         const playing = acts.find(item => item.type !== 4 && item.name);
-        if (custom) activity.textContent = custom.state;
+        if (data.listening_to_spotify && data.spotify) activity.textContent = "Listening to " + data.spotify.song + " — " + data.spotify.artist;
+        else if (custom) activity.textContent = custom.state;
         else if (playing) activity.textContent = "Playing " + playing.name;
-        else if (data.listening_to_spotify && data.spotify) activity.textContent = "Listening to " + data.spotify.song + " — " + data.spotify.artist;
         else activity.textContent = status === "offline" ? "Not currently active" : "Available on Discord";
       } catch (error) {
         dot.className = "discord-live-status status-unavailable";
@@ -469,6 +505,7 @@
     }
     refreshPresence();
     window.setInterval(refreshPresence, 30000);
+    window.setInterval(renderSpotifyProgress, 1000);
   })();
   </script>
 
