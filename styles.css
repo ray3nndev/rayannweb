@@ -1075,3 +1075,37 @@ button:focus-visible {
  .work-section .project-thumb { flex:0 0 132px !important; width:132px !important; border-radius:18px !important; }
  .work-section .project-thumb img { height:auto !important; aspect-ratio:auto !important; border-radius:13px !important; }
 }
+
+
+/* LIVE DISCORD PROFILE CARD */
+.discord-profile { position:relative; width:100%; max-width:760px; margin:34px 0 0; overflow:hidden; border:1px solid #e7e7ec; border-radius:24px; background:#fff; box-shadow:0 16px 45px rgba(20,20,30,.07); }
+.discord-cover { height:112px; background:radial-gradient(ellipse at 80% 10%,rgba(104,113,255,.22),transparent 42%),linear-gradient(120deg,#17171d,#343344 65%,#5b4b78); }
+.discord-profile-main { display:flex; align-items:center; gap:18px; padding:0 24px 20px; }
+.discord-avatar { flex:0 0 88px; width:88px; height:88px; margin-top:-42px; border:6px solid #fff; border-radius:50%; background:#ececf2; object-fit:cover; }
+.discord-profile-info { min-width:0; flex:1; padding-top:12px; }
+.discord-name-line { display:flex; align-items:center; gap:10px; }
+.discord-name-line h3 { margin:0; font-size:22px; line-height:1.2; letter-spacing:-.03em; }
+.discord-handle { margin:3px 0 8px; color:#777783; font-size:13px; }
+.discord-activity { margin:0; color:#454550; font-size:14px; overflow-wrap:anywhere; }
+.discord-live-status { display:inline-block; width:12px; height:12px; flex:0 0 12px; border:2px solid #fff; border-radius:50%; background:#a1a1aa; box-shadow:0 0 0 1px #ddd; }
+.discord-live-status.status-online { background:#23a55a; }
+.discord-live-status.status-idle { background:#f0b232; }
+.discord-live-status.status-dnd { background:#f23f43; }
+.discord-live-status.status-offline,.discord-live-status.status-unavailable { background:#80848e; }
+.discord-live-status.is-loading { background:#a1a1aa; }
+.discord-open { flex:0 0 auto; align-self:center; padding:10px 14px; border:1px solid #e5e5eb; border-radius:12px; color:#24242b; font-size:13px; font-weight:700; text-decoration:none; transition:background .2s ease,border-color .2s ease; }
+.discord-open:hover { background:#f4f4f8; border-color:#c9c9d5; }
+.discord-profile-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 24px; border-top:1px solid #ededf1; color:#777783; font-size:12px; }
+.discord-live-label { display:flex; align-items:center; gap:7px; font-size:10px; font-weight:800; letter-spacing:.12em; }
+.discord-live-label i { width:7px; height:7px; border-radius:50%; background:#23a55a; box-shadow:0 0 0 4px rgba(35,165,90,.12); }
+@media(max-width:600px) {
+ .discord-profile { margin-top:26px; border-radius:21px; }
+ .discord-cover { height:92px; }
+ .discord-profile-main { align-items:flex-start; flex-wrap:wrap; gap:12px; padding:0 17px 17px; }
+ .discord-avatar { width:76px; height:76px; flex-basis:76px; margin-top:-35px; }
+ .discord-profile-info { padding-top:4px; flex-basis:calc(100% - 92px); }
+ .discord-name-line h3 { font-size:19px; }
+ .discord-activity { font-size:13px; }
+ .discord-open { margin-left:88px; margin-top:-2px; }
+ .discord-profile-footer { padding:12px 17px; }
+}
