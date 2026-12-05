@@ -9,7 +9,7 @@
 
   <meta name="theme-color" content="#ffffff">
 
-  <link rel="stylesheet" href="styles.css?v=spotify-status-20261205">
+  <link rel="stylesheet" href="styles.css?v=favorite-spotify-20261205">
   <link rel="icon" href="images/portrait.svg" type="image/svg+xml">
 </head>
 
@@ -168,15 +168,15 @@
           </div>
           <a class="discord-open" href="https://discord.com/users/1296013239737384995" target="_blank" rel="noopener noreferrer">View profile ↗</a>
         </div>
-        <section class="discord-spotify" id="discordSpotify" hidden aria-label="Currently listening on Spotify">
-          <div class="spotify-heading"><span class="spotify-mark">♪</span><span>LISTENING TO SPOTIFY</span><span class="spotify-live-dot"></span></div>
+        <section class="discord-spotify" id="discordSpotify" aria-label="Spotify music status">
+          <div class="spotify-heading"><span class="spotify-mark">♪</span><span id="spotifyHeading">FAVOURITE SONG</span><span class="spotify-live-dot" id="spotifyLiveDot" hidden></span></div>
           <div class="spotify-track">
             <img id="spotifyCover" src="images/favicon.svg" alt="Album cover">
-            <div class="spotify-track-info"><strong id="spotifySong">No song playing</strong><span id="spotifyArtist">Spotify status will appear here</span><span id="spotifyAlbum"></span></div>
+            <div class="spotify-track-info"><strong id="spotifySong">blue</strong><span id="spotifyArtist">yung kai</span><span id="spotifyAlbum">Favourite song</span></div>
           </div>
           <div class="spotify-progress"><div class="spotify-progress-fill" id="spotifyProgressFill"></div></div>
           <div class="spotify-times"><span id="spotifyElapsed">0:00</span><span id="spotifyDuration">0:00</span></div>
-          <a class="spotify-open" id="spotifyOpen" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Open on Spotify ↗</a>
+          <a class="spotify-open" id="spotifyOpen" href="https://open.spotify.com/track/3be9ACTxtcL6Zm4vJRUiPG" target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a>
         </section>
         <div class="discord-profile-footer"><span id="discordStatusText">Loading status</span><span class="discord-live-label"><i></i> LIVE PRESENCE</span></div>
       </aside>
@@ -461,17 +461,44 @@
       if (el("spotifyElapsed")) el("spotifyElapsed").textContent = formatTime(elapsed);
       if (el("spotifyDuration")) el("spotifyDuration").textContent = formatTime(total);
     }
+    const favoriteSong = {
+      song: "blue",
+      artist: "yung kai",
+      album: "Favourite song",
+      url: "https://open.spotify.com/track/3be9ACTxtcL6Zm4vJRUiPG"
+    };
     function renderSpotify(data) {
       const track = data.listening_to_spotify && data.spotify ? data.spotify : null;
-      if (!track) { spotifyTrack = null; if (spotifyCard) spotifyCard.hidden = true; return; }
-      spotifyTrack = track;
-      if (spotifyCard) spotifyCard.hidden = false;
-      el("spotifySong").textContent = track.song || "Unknown track";
-      el("spotifyArtist").textContent = track.artist || "Unknown artist";
-      el("spotifyAlbum").textContent = track.album || "";
-      if (track.album_art_url) el("spotifyCover").src = track.album_art_url;
-      el("spotifyOpen").href = track.track_id ? "https://open.spotify.com/track/" + encodeURIComponent(track.track_id) : "https://open.spotify.com/";
-      renderSpotifyProgress();
+      const heading = el("spotifyHeading");
+      const liveDot = el("spotifyLiveDot");
+      const progress = document.querySelector(".spotify-progress");
+      const times = document.querySelector(".spotify-times");
+      if (track) {
+        spotifyTrack = track;
+        if (heading) heading.textContent = "NOW PLAYING";
+        if (liveDot) liveDot.hidden = false;
+        el("spotifySong").textContent = track.song || "Unknown track";
+        el("spotifyArtist").textContent = track.artist || "Unknown artist";
+        el("spotifyAlbum").textContent = track.album || "";
+        if (track.album_art_url) el("spotifyCover").src = track.album_art_url;
+        el("spotifyOpen").href = track.track_id ? "https://open.spotify.com/track/" + encodeURIComponent(track.track_id) : favoriteSong.url;
+        el("spotifyOpen").textContent = "Listen on Spotify ↗";
+        if (progress) progress.hidden = false;
+        if (times) times.hidden = false;
+        renderSpotifyProgress();
+      } else {
+        spotifyTrack = null;
+        if (heading) heading.textContent = "FAVOURITE SONG";
+        if (liveDot) liveDot.hidden = true;
+        el("spotifySong").textContent = favoriteSong.song;
+        el("spotifyArtist").textContent = favoriteSong.artist;
+        el("spotifyAlbum").textContent = favoriteSong.album;
+        el("spotifyCover").src = "https://i.scdn.co/image/ab67616d0000b273";
+        el("spotifyOpen").href = favoriteSong.url;
+        el("spotifyOpen").textContent = "Listen on Spotify ↗";
+        if (progress) progress.hidden = true;
+        if (times) times.hidden = true;
+      }
     }
     async function refreshPresence() {
       try {
