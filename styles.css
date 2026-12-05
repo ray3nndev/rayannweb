@@ -1193,3 +1193,22 @@ button:focus-visible {
   #about .discord-open { margin:3px 0 0 112px; }
   #about .discord-profile-footer { padding:12px 17px; }
 }
+
+
+/* LIVE SPOTIFY TRACK PANEL */
+.discord-spotify { margin:0 24px 18px; padding:16px; border:1px solid #e7e7ec; border-radius:18px; background:linear-gradient(135deg,#f8f8fa,#f0f0f5); }
+.discord-spotify[hidden] { display:none !important; }
+.spotify-heading { display:flex; align-items:center; gap:8px; margin-bottom:13px; color:#656570; font-size:10px; font-weight:800; letter-spacing:.13em; }
+.spotify-mark { display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#1ed760; color:#102b18; font-size:17px; letter-spacing:0; }
+.spotify-live-dot { width:7px; height:7px; margin-left:auto; border-radius:50%; background:#1db954; box-shadow:0 0 0 4px rgba(29,185,84,.12); }
+.spotify-track { display:flex; align-items:center; gap:13px; min-width:0; }
+.spotify-track > img { width:68px; height:68px; flex:0 0 68px; border-radius:11px; object-fit:cover; background:#e2e2e8; }
+.spotify-track-info { display:flex; flex-direction:column; min-width:0; gap:4px; }
+.spotify-track-info strong { overflow:hidden; color:#202027; font-size:15px; text-overflow:ellipsis; white-space:nowrap; }
+.spotify-track-info span { overflow:hidden; color:#777783; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.spotify-progress { height:4px; margin-top:15px; overflow:hidden; border-radius:10px; background:#d9d9df; }
+.spotify-progress-fill { width:0; height:100%; border-radius:inherit; background:#1db954; transition:width .8s linear; }
+.spotify-times { display:flex; justify-content:space-between; margin-top:5px; color:#858590; font-size:10px; font-variant-numeric:tabular-nums; }
+.spotify-open { display:inline-block; margin-top:12px; color:#168a42; font-size:12px; font-weight:700; text-decoration:none; }
+.spotify-open:hover { text-decoration:underline; }
+@media(max-width:600px) { .discord-spotify { margin:0 17px 16px; padding:13px; border-radius:16px; }.spotify-track > img { width:60px; height:60px; flex-basis:60px; } }
