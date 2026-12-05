@@ -9,7 +9,7 @@
 
   <meta name="theme-color" content="#ffffff">
 
-  <link rel="stylesheet" href="styles.css?v=natural-ratio-20261205">
+  <link rel="stylesheet" href="styles.css?v=discord-live-20261205">
   <link rel="icon" href="images/portrait.svg" type="image/svg+xml">
 </head>
 
@@ -74,6 +74,20 @@
           class="portrait-image"
           onerror="this.style.display='none';this.parentElement.classList.add('portrait-placeholder');this.parentElement.textContent='Add your portrait';">
       </div>
+
+      <aside class="discord-profile" id="discordProfile" aria-label="Live Discord profile">
+        <div class="discord-cover"></div>
+        <div class="discord-profile-main">
+          <img class="discord-avatar" id="discordAvatar" src="images/favicon.svg" alt="Discord avatar">
+          <div class="discord-profile-info">
+            <div class="discord-name-line"><h3 id="discordDisplayName">Rayan</h3><span class="discord-live-status is-loading" id="discordStatusDot"></span></div>
+            <p class="discord-handle" id="discordHandle">@discord</p>
+            <p class="discord-activity" id="discordActivity">Connecting to Discord…</p>
+          </div>
+          <a class="discord-open" href="https://discord.com/users/1296013239737384995" target="_blank" rel="noopener noreferrer">View profile ↗</a>
+        </div>
+        <div class="discord-profile-footer"><span id="discordStatusText">Loading status</span><span class="discord-live-label"><i></i> LIVE PRESENCE</span></div>
+      </aside>
 
     </section>
 
@@ -298,7 +312,7 @@
 
           <!-- Replace YOUR_DISCORD_USERNAME -->
           <a
-            href="https://discord.com/users/YOUR_DISCORD_USER_ID"
+            href="https://discord.com/users/1296013239737384995"
             class="text-link"
             target="_blank"
             rel="noopener noreferrer">
@@ -405,6 +419,50 @@
 
     document.getElementById('year').textContent =
       new Date().getFullYear();
+  </script>
+
+  <script>
+  (() => {
+    const id = "1296013239737384995";
+    const endpoint = "https://api.lanyard.rest/v1/users/" + id;
+    const el = (name) => document.getElementById(name);
+    const avatar = el("discordAvatar"), display = el("discordDisplayName");
+    const handle = el("discordHandle"), activity = el("discordActivity");
+    const label = el("discordStatusText"), dot = el("discordStatusDot");
+    if (!avatar || !display || !handle || !activity || !label || !dot) return;
+    const labels = {online:"Online", idle:"Idle", dnd:"Do not disturb", offline:"Offline"};
+    async function refreshPresence() {
+      try {
+        const response = await fetch(endpoint, {cache:"no-store"});
+        if (!response.ok) throw new Error("Presence unavailable");
+        const result = await response.json();
+        if (!result.success || !result.data) throw new Error("Presence unavailable");
+        const data = result.data, user = data.discord_user || {};
+        display.textContent = user.global_name || user.username || "Rayan";
+        handle.textContent = user.username ? "@" + user.username : "Discord profile";
+        if (user.avatar) {
+          const ext = user.avatar.startsWith("a_") ? "gif" : "png";
+          avatar.src = "https://cdn.discordapp.com/avatars/" + id + "/" + user.avatar + "." + ext + "?size=256";
+        }
+        const status = data.discord_status || "offline";
+        dot.className = "discord-live-status status-" + status;
+        label.textContent = labels[status] || "Offline";
+        const acts = data.activities || [];
+        const custom = acts.find(item => item.type === 4 && item.state);
+        const playing = acts.find(item => item.type !== 4 && item.name);
+        if (custom) activity.textContent = custom.state;
+        else if (playing) activity.textContent = "Playing " + playing.name;
+        else if (data.listening_to_spotify && data.spotify) activity.textContent = "Listening to " + data.spotify.song + " — " + data.spotify.artist;
+        else activity.textContent = status === "offline" ? "Not currently active" : "Available on Discord";
+      } catch (error) {
+        dot.className = "discord-live-status status-unavailable";
+        label.textContent = "Presence unavailable";
+        activity.textContent = "Join the Lanyard Discord server to enable live status.";
+      }
+    }
+    refreshPresence();
+    window.setInterval(refreshPresence, 30000);
+  })();
   </script>
 
 </body>
