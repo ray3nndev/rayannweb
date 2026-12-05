@@ -446,63 +446,6 @@
     const label = el("discordStatusText"), dot = el("discordStatusDot");
     if (!avatar || !display || !handle || !activity || !label || !dot) return;
     const labels = {online:"Online", idle:"Idle", dnd:"Do not disturb", offline:"Offline"};
-    const spotifyCard = el("discordSpotify");
-    let spotifyTrack = null;
-    const formatTime = (ms) => { const seconds = Math.max(0, Math.floor(ms / 1000)); return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0"); };
-    function renderSpotifyProgress() {
-      if (!spotifyTrack || !spotifyTrack.timestamps || !spotifyTrack.timestamps.start || !spotifyTrack.timestamps.end) return;
-      const now = Date.now();
-      const total = spotifyTrack.timestamps.end - spotifyTrack.timestamps.start;
-      const elapsed = Math.max(0, Math.min(total, now - spotifyTrack.timestamps.start));
-      const fill = el("spotifyProgressFill");
-      if (fill) fill.style.width = (total > 0 ? elapsed / total * 100 : 0) + "%";
-      if (el("spotifyElapsed")) el("spotifyElapsed").textContent = formatTime(elapsed);
-      if (el("spotifyDuration")) el("spotifyDuration").textContent = formatTime(total);
-    }
-    const favoriteSong = {
-      song: "blue",
-      artist: "yung kai",
-      album: "Favourite song",
-      url: "https://open.spotify.com/track/3be9ACTxtcL6Zm4vJRUiPG"
-    };
-    function renderSpotify(data) {
-      const track = data.listening_to_spotify && data.spotify ? data.spotify : null;
-      const heading = el("spotifyHeading");
-      const liveDot = el("spotifyLiveDot");
-      const progress = document.querySelector(".spotify-progress");
-      const times = document.querySelector(".spotify-times");
-      if (track) {
-        spotifyTrack = track;
-        if (heading) heading.textContent = "LISTENING TO SPOTIFY";
-        if (liveDot) liveDot.hidden = false;
-        el("spotifySong").textContent = track.song || "Unknown track";
-        el("spotifyArtist").textContent = track.artist || "Unknown artist";
-        el("spotifyAlbum").textContent = track.album || "";
-        if (track.album_art_url) el("spotifyCover").src = track.album_art_url;
-        el("spotifyOpen").href = track.track_id ? "https://open.spotify.com/track/" + encodeURIComponent(track.track_id) : favoriteSong.url;
-        el("spotifyCardLink").href = el("spotifyOpen").href;
-        el("spotifyOpen").textContent = "Listen on Spotify ↗";
-        if (progress) progress.hidden = false;
-        if (times) times.hidden = false;
-        renderSpotifyProgress();
-      } else {
-        spotifyTrack = null;
-        if (heading) heading.textContent = "LISTENING TO SPOTIFY";
-        if (liveDot) liveDot.hidden = true;
-        el("spotifySong").textContent = favoriteSong.song;
-        el("spotifyArtist").textContent = favoriteSong.artist;
-        el("spotifyAlbum").textContent = favoriteSong.album;
-        el("spotifyCover").src = "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e3c060bdd41fed06a866c494";
-        el("spotifyOpen").href = favoriteSong.url;
-        el("spotifyCardLink").href = favoriteSong.url;
-        el("spotifyOpen").textContent = "Listen on Spotify ↗";
-        if (progress) progress.hidden = false;
-        if (times) times.hidden = false;
-        if (el("spotifyProgressFill")) el("spotifyProgressFill").style.width = "0%";
-        if (el("spotifyElapsed")) el("spotifyElapsed").textContent = "0:00";
-        if (el("spotifyDuration")) el("spotifyDuration").textContent = "3:34";
-      }
-    }
     async function refreshPresence() {
       try {
         const response = await fetch(endpoint, {cache:"no-store"});
@@ -519,12 +462,10 @@
         const status = data.discord_status || "offline";
         dot.className = "discord-live-status status-" + status;
         label.textContent = labels[status] || "Offline";
-        renderSpotify(data);
         const acts = data.activities || [];
         const custom = acts.find(item => item.type === 4 && item.state);
         const playing = acts.find(item => item.type !== 4 && item.name);
-        if (data.listening_to_spotify && data.spotify) activity.textContent = "Listening to " + data.spotify.song + " — " + data.spotify.artist;
-        else if (custom) activity.textContent = custom.state;
+        if (custom) activity.textContent = custom.state;
         else if (playing) activity.textContent = "Playing " + playing.name;
         else activity.textContent = status === "offline" ? "Not currently active" : "Available on Discord";
       } catch (error) {
@@ -535,7 +476,6 @@
     }
     refreshPresence();
     window.setInterval(refreshPresence, 30000);
-    window.setInterval(renderSpotifyProgress, 1000);
   })();
   </script>
 
