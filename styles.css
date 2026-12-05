@@ -1195,23 +1195,14 @@ button:focus-visible {
 }
 
 
-/* FAVOURITE SONG CARD */
-.discord-spotify{margin:0 24px 20px;padding:30px;border:1px solid #dedee2;border-radius:25px;background:#ededee;color:#29292d}
-.spotify-heading{display:flex;align-items:center;gap:12px;margin:0 0 26px;color:#29292d;font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.035em}
+/* FAVOURITE SONG PLAYER */
+.discord-spotify{margin:0 24px 20px;padding:26px;border:1px solid #dedee2;border-radius:25px;background:#ededee;color:#29292d}
+.spotify-heading{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:#29292d;font-size:clamp(22px,3vw,30px);font-weight:500;letter-spacing:-.035em}
 .spotify-mark{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#55565b;color:#ededee;font-size:23px;line-height:1}
-.spotify-track{display:flex;align-items:center;gap:22px;min-width:0;margin-bottom:22px}
-.spotify-track>img{width:clamp(92px,14vw,150px);height:clamp(92px,14vw,150px);flex:0 0 clamp(92px,14vw,150px);border-radius:12px;object-fit:cover;background:#ddd}
-.spotify-track-info{display:flex;flex-direction:column;min-width:0;gap:5px}
-.spotify-track-info strong{overflow:hidden;color:#29292d;font-size:clamp(28px,4vw,44px);font-weight:500;line-height:1.12;letter-spacing:-.035em;text-overflow:ellipsis;white-space:nowrap}
-.spotify-track-info span{overflow:hidden;color:#38383d;font-size:clamp(19px,2.7vw,29px);line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
 .spotify-player{display:block;width:100%;height:152px;border:0;border-radius:12px;background:transparent}
 @media(max-width:600px){
- .discord-spotify{margin:0 17px 16px;padding:19px 17px;border-radius:19px}
- .spotify-heading{gap:9px;margin-bottom:18px;font-size:20px}
+ .discord-spotify{margin:0 17px 16px;padding:18px 16px;border-radius:19px}
+ .spotify-heading{gap:9px;margin-bottom:14px;font-size:20px}
  .spotify-mark{width:27px;height:27px;flex-basis:27px;font-size:20px}
- .spotify-track{gap:15px;margin-bottom:16px}
- .spotify-track>img{width:88px;height:88px;flex-basis:88px;border-radius:9px}
- .spotify-track-info strong{font-size:26px}
- .spotify-track-info span{font-size:18px}
  .spotify-player{height:152px}
 }
