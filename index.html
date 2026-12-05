@@ -9,7 +9,7 @@
 
   <meta name="theme-color" content="#ffffff">
 
-  <link rel="stylesheet" href="styles.css?v=gallery-20261204-2">
+  <link rel="stylesheet" href="styles.css?v=natural-ratio-20261205">
   <link rel="icon" href="images/portrait.svg" type="image/svg+xml">
 </head>
 
@@ -367,6 +367,23 @@
     const featuredImage = document.getElementById('featuredProjectImage');
     const featuredTitle = document.getElementById('featuredProjectTitle');
     const featuredCategory = document.getElementById('featuredProjectCategory');
+    const featuredFrame = document.querySelector('.featured-project');
+
+    function preserveImageRatio(image, frame) {
+      const applyRatio = () => {
+        if (image.naturalWidth && image.naturalHeight) {
+          frame.style.aspectRatio = image.naturalWidth + ' / ' + image.naturalHeight;
+        }
+      };
+      if (image.complete) applyRatio();
+      image.addEventListener('load', applyRatio);
+    }
+
+    preserveImageRatio(featuredImage, featuredFrame);
+    document.querySelectorAll('.project-thumb img').forEach((image) => {
+      preserveImageRatio(image, image);
+    });
+
     document.querySelectorAll('.project-thumb').forEach((thumb) => {
       thumb.addEventListener('click', () => {
         document.querySelectorAll('.project-thumb').forEach((item) => {
@@ -377,7 +394,7 @@
         thumb.setAttribute('aria-pressed', 'true');
         featuredImage.classList.add('is-changing');
         window.setTimeout(() => {
-          featuredImage.src = thumb.dataset.image;
+          featuredImage.src = thumb.dataset.image;\n          featuredImage.onload = () => {\n            if (featuredImage.naturalWidth && featuredImage.naturalHeight) {\n              featuredFrame.style.aspectRatio = featuredImage.naturalWidth + ' / ' + featuredImage.naturalHeight;\n            }\n          };
           featuredImage.alt = thumb.dataset.title + ' by Rayan';
           featuredTitle.textContent = thumb.dataset.title;
           featuredCategory.textContent = thumb.dataset.category;
