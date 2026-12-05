@@ -168,7 +168,8 @@
           </div>
           <a class="discord-open" href="https://discord.com/users/1296013239737384995" target="_blank" rel="noopener noreferrer">View profile ↗</a>
         </div>
-        <section class="discord-spotify" id="discordSpotify" aria-label="Spotify music status">
+        <section class="discord-spotify" id="discordSpotify" aria-label="Favourite song: blue by yung kai">
+          <a class="spotify-card-hitarea" id="spotifyCardLink" href="https://open.spotify.com/track/3be9ACTxtcL6Zm4vJRUiPG" target="_blank" rel="noopener noreferrer" aria-label="Play blue by yung kai on Spotify"></a>
           <div class="spotify-heading"><span class="spotify-mark" aria-hidden="true">♫</span><span id="spotifyHeading">LISTENING TO SPOTIFY</span><span class="spotify-live-dot" id="spotifyLiveDot" hidden></span></div>
           <div class="spotify-track">
             <img id="spotifyCover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e3c060bdd41fed06a866c494" alt="blue by yung kai album cover">
@@ -482,6 +483,7 @@
         el("spotifyAlbum").textContent = track.album || "";
         if (track.album_art_url) el("spotifyCover").src = track.album_art_url;
         el("spotifyOpen").href = track.track_id ? "https://open.spotify.com/track/" + encodeURIComponent(track.track_id) : favoriteSong.url;
+        el("spotifyCardLink").href = el("spotifyOpen").href;
         el("spotifyOpen").textContent = "Listen on Spotify ↗";
         if (progress) progress.hidden = false;
         if (times) times.hidden = false;
@@ -495,6 +497,7 @@
         el("spotifyAlbum").textContent = favoriteSong.album;
         el("spotifyCover").src = "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e3c060bdd41fed06a866c494";
         el("spotifyOpen").href = favoriteSong.url;
+        el("spotifyCardLink").href = favoriteSong.url;
         el("spotifyOpen").textContent = "Listen on Spotify ↗";
         if (progress) progress.hidden = false;
         if (times) times.hidden = false;
