@@ -1060,3 +1060,18 @@ button:focus-visible {
  .work-section .featured-project { aspect-ratio:16 / 8.5 !important; border-radius:30px !important; }
  .work-section .project-thumb { flex-basis:clamp(170px,18vw,225px) !important; }
 }
+
+
+/* 21. PRESERVE THE ORIGINAL ASPECT RATIO OF EVERY PORTFOLIO IMAGE */
+.work-section .featured-project { height:auto !important; min-height:0 !important; aspect-ratio:auto !important; overflow:hidden !important; border-radius:28px !important; }
+.work-section .featured-project > img { position:static !important; inset:auto !important; display:block !important; width:100% !important; height:auto !important; max-width:100% !important; aspect-ratio:auto !important; object-fit:contain !important; border-radius:inherit !important; }
+.work-section .featured-project-caption { bottom:0 !important; padding:clamp(18px,3vw,34px) !important; background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.76) 100%) !important; }
+.work-section .project-thumb { height:auto !important; align-self:flex-start !important; }
+.work-section .project-thumb img { display:block !important; width:100% !important; height:auto !important; aspect-ratio:auto !important; object-fit:contain !important; border-radius:15px !important; }
+@media (max-width:600px) {
+ .work-section .featured-project { aspect-ratio:auto !important; border-radius:23px !important; }
+ .work-section .featured-project > img { height:auto !important; }
+ .work-section .project-rail { flex-wrap:nowrap !important; align-items:flex-start !important; }
+ .work-section .project-thumb { flex:0 0 132px !important; width:132px !important; border-radius:18px !important; }
+ .work-section .project-thumb img { height:auto !important; aspect-ratio:auto !important; border-radius:13px !important; }
+}
