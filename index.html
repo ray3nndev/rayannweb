@@ -408,7 +408,12 @@
         thumb.setAttribute('aria-pressed', 'true');
         featuredImage.classList.add('is-changing');
         window.setTimeout(() => {
-          featuredImage.src = thumb.dataset.image;\n          featuredImage.onload = () => {\n            if (featuredImage.naturalWidth && featuredImage.naturalHeight) {\n              featuredFrame.style.aspectRatio = featuredImage.naturalWidth + ' / ' + featuredImage.naturalHeight;\n            }\n          };
+          featuredImage.src = thumb.dataset.image;
+          featuredImage.onload = () => {
+            if (featuredImage.naturalWidth && featuredImage.naturalHeight) {
+              featuredFrame.style.aspectRatio = featuredImage.naturalWidth + ' / ' + featuredImage.naturalHeight;
+            }
+          };
           featuredImage.alt = thumb.dataset.title + ' by Rayan';
           featuredTitle.textContent = thumb.dataset.title;
           featuredCategory.textContent = thumb.dataset.category;
