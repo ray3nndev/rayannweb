@@ -175,7 +175,7 @@
             <div class="spotify-track-info"><strong id="spotifySong">blue</strong><span id="spotifyArtist">yung kai</span><span id="spotifyAlbum">Favourite song</span></div>
           </div>
           <div class="spotify-progress"><div class="spotify-progress-fill" id="spotifyProgressFill"></div></div>
-          <div class="spotify-times"><span id="spotifyElapsed">0:00</span><span id="spotifyDuration">0:00</span></div>
+          <div class="spotify-times"><span id="spotifyElapsed">0:00</span><span id="spotifyDuration">3:34</span></div>
           <a class="spotify-open" id="spotifyOpen" href="https://open.spotify.com/track/3be9ACTxtcL6Zm4vJRUiPG" target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a>
         </section>
         <div class="discord-profile-footer"><span id="discordStatusText">Loading status</span><span class="discord-live-label"><i></i> LIVE PRESENCE</span></div>
@@ -475,7 +475,7 @@
       const times = document.querySelector(".spotify-times");
       if (track) {
         spotifyTrack = track;
-        if (heading) heading.textContent = "NOW PLAYING";
+        if (heading) heading.textContent = "LISTENING TO SPOTIFY";
         if (liveDot) liveDot.hidden = false;
         el("spotifySong").textContent = track.song || "Unknown track";
         el("spotifyArtist").textContent = track.artist || "Unknown artist";
@@ -488,16 +488,19 @@
         renderSpotifyProgress();
       } else {
         spotifyTrack = null;
-        if (heading) heading.textContent = "FAVOURITE SONG";
+        if (heading) heading.textContent = "LISTENING TO SPOTIFY";
         if (liveDot) liveDot.hidden = true;
         el("spotifySong").textContent = favoriteSong.song;
         el("spotifyArtist").textContent = favoriteSong.artist;
         el("spotifyAlbum").textContent = favoriteSong.album;
-        el("spotifyCover").src = "https://i.scdn.co/image/ab67616d0000b273";
+        el("spotifyCover").src = "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e3c060bdd41fed06a866c494";
         el("spotifyOpen").href = favoriteSong.url;
         el("spotifyOpen").textContent = "Listen on Spotify ↗";
-        if (progress) progress.hidden = true;
-        if (times) times.hidden = true;
+        if (progress) progress.hidden = false;
+        if (times) times.hidden = false;
+        if (el("spotifyProgressFill")) el("spotifyProgressFill").style.width = "0%";
+        if (el("spotifyElapsed")) el("spotifyElapsed").textContent = "0:00";
+        if (el("spotifyDuration")) el("spotifyDuration").textContent = "3:34";
       }
     }
     async function refreshPresence() {
